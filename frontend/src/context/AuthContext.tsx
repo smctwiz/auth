@@ -19,26 +19,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Restore an existing session (e.g. cookie) on first load.
   useEffect(() => {
-    authApi
-      .getCurrentUser()
+    authApi.api
+      .user()
       .then((res) => setUser(res.user))
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, []);
 
+  console.log(user);
+
   const login = useCallback(async (payload: LoginPayload) => {
-    const res = await authApi.login(payload);
-    setUser(res.user);
-  }, []);
+  await authApi.api.login(payload);
+  const res = await authApi.api.user();
+  setUser(res.user);
+}, []);
 
   const register = useCallback(async (payload: RegisterPayload) => {
-    const res = await authApi.register(payload);
+    const res = await authApi.api.register(payload);
     setUser(res.user);
   }, []);
 
   const logout = useCallback(async () => {
     try {
-      await authApi.logout();
+      await authApi.api.logout();
     } finally {
       setUser(null);
     }

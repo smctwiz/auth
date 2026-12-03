@@ -2,11 +2,12 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { api } from "../api/auth";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Register() {
-  const { user, register } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
@@ -37,7 +38,7 @@ export default function Register() {
     setError(null);
     setSubmitting(true);
     try {
-      await register({ name: name.trim(), email: email.trim(), password });
+      await api.register({ name: name.trim(), email: email.trim(), password, password_confirmation: confirm });
       navigate("/dashboard", { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed.");

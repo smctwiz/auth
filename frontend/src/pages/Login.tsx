@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { api } from "../api/auth";
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -27,7 +28,8 @@ export default function Login() {
 
     setSubmitting(true);
     try {
-      await login({ email: email.trim(), password });
+      await api.login({ email: email.trim(), password });
+      console.log("submit fired");
       navigate(from, { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed.");
